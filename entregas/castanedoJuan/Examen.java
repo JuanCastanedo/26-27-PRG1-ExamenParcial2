@@ -12,6 +12,17 @@ public class Examen {
         int filaCursor = 7;
         int columnaCursor = 15;
 
+        for (int fila = 0; fila < filas; fila++) {
+            for (int columna = 0; columna < columnas; columna++) {
+                if (fila == filaCursor && columna == columnaCursor) {
+                    System.out.print("<0>");
+                } else {
+                    System.out.print(mosaicos[0]);
+                }
+            }
+            System.out.println();
+        }
+
     }
 
     static void limpiarPantalla() {
