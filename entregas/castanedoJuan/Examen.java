@@ -8,33 +8,76 @@ public class Examen {
 
         int filas = 15;
         int columnas = 30;
+        int[][] tablero = new int[filas][columnas];
 
         int filaCursor = 7;
         int columnaCursor = 15;
+        int materialElegido = 0;
+        Scanner scanner = new Scanner(System.in);
 
-        for (int fila = 0; fila < filas; fila++) {
-            for (int columna = 0; columna < columnas; columna++) {
-                if (fila == filaCursor && columna == columnaCursor) {
-                    System.out.print("<0>");
-                } else {
-                    System.out.print(mosaicos[0]);
+        while (true) {
+            limpiarPantalla();
+            for (int fila = 0; fila < filas; fila++) {
+                for (int columna = 0; columna < columnas; columna++) {
+                    if (fila == filaCursor && columna == columnaCursor) {
+                        System.out.print("<" + mosaicos[tablero[fila][columna]].charAt(1) + ">");
+                    } else {
+                        System.out.print(mosaicos[tablero[fila][columna]]);
+                    }
+                }
+                System.out.println();
+            }
+
+            int[] cantidades = new int[mosaicos.length];
+            for (int fila = 0; fila < filas; fila++) {
+                for (int columna = 0; columna < columnas; columna++) {
+                    cantidades[tablero[fila][columna]]++;
                 }
             }
-            System.out.println();
-        }
 
-        int[] cantidades = new int[mosaicos.length];
-        cantidades[0] = filas * columnas;
-
-        System.out.println("Material elegido: " + materiales[0]);
-        System.out.print("Casillas: ");
-        for (int i = 0; i < materiales.length; i++) {
-            if (i > 0) {
-                System.out.print(" | ");
+            System.out.println("Material elegido: " + materiales[materialElegido]);
+            System.out.print("Casillas: ");
+            for (int i = 0; i < materiales.length; i++) {
+                if (i > 0) {
+                    System.out.print(" | ");
+                }
+                System.out.print(materiales[i] + ": " + cantidades[i]);
             }
-            System.out.print(materiales[i] + ": " + cantidades[i]);
+            System.out.println();
+            System.out.print("Mover (W/A/S/D), elegir material (0-3), E para colocar; Q para salir: ");
+
+            String entrada = scanner.nextLine().toLowerCase();
+            if (entrada.isEmpty()) {
+                continue;
+            }
+            switch (entrada.charAt(0)) {
+                case 'w':
+                    filaCursor = Math.max(0, filaCursor - 1);
+                    break;
+                case 's':
+                    filaCursor = Math.min(filas - 1, filaCursor + 1);
+                    break;
+                case 'a':
+                    columnaCursor = Math.max(0, columnaCursor - 1);
+                    break;
+                case 'd':
+                    columnaCursor = Math.min(columnas - 1, columnaCursor + 1);
+                    break;
+                case '1':
+                case '2':
+                case '3':
+                case '4':
+                    materialElegido = entrada.charAt(0) - '1';
+                    break;
+                case 'e':
+                    tablero[filaCursor][columnaCursor] = materialElegido;
+                    break;
+                case 'q':
+                    return;
+                default:
+                    break;
+            }
         }
-        System.out.println();
 
     }
 
