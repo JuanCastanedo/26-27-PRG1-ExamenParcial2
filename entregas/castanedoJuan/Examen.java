@@ -23,6 +23,19 @@ public class Examen {
             System.out.println();
         }
 
+        int[] cantidades = new int[mosaicos.length];
+        cantidades[0] = filas * columnas;
+
+        System.out.println("Material elegido: " + materiales[0]);
+        System.out.print("Casillas: ");
+        for (int i = 0; i < materiales.length; i++) {
+            if (i > 0) {
+                System.out.print(" | ");
+            }
+            System.out.print(materiales[i] + ": " + cantidades[i]);
+        }
+        System.out.println();
+
     }
 
     static void limpiarPantalla() {
