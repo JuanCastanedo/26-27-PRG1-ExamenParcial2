@@ -63,16 +63,33 @@ public class Examen {
                 case 'd':
                     columnaCursor = Math.min(columnas - 1, columnaCursor + 1);
                     break;
+                case '0':
                 case '1':
                 case '2':
                 case '3':
-                case '4':
-                    materialElegido = entrada.charAt(0) - '1';
+                    materialElegido = entrada.charAt(0) - '0';
                     break;
                 case 'e':
                     tablero[filaCursor][columnaCursor] = materialElegido;
                     break;
                 case 'q':
+                    System.out.println("\nint[][] mundo = {");
+                    for (int fila = 0; fila < filas; fila++) {
+                        System.out.print("    {");
+                        for (int columna = 0; columna < columnas; columna++) {
+                            if (columna > 0) {
+                                System.out.print(", ");
+                            }
+                            System.out.print(tablero[fila][columna]);
+                        }
+                        System.out.print("}");
+                        if (fila < filas - 1) {
+                            System.out.print(",");
+                        }
+                        System.out.println();
+                    }
+                    System.out.println("};");
+                    scanner.close();
                     return;
                 default:
                     break;
